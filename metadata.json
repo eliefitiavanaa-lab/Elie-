@@ -1,0 +1,6 @@
+{
+  "name": "ÆF FOOT PREDICTOR – ALL FOOTBALL",
+  "description": "Application mobile-first de pronostics et d'analyse football (Football Réel & Football Virtuel Bet261) avec approbation automatique par Robot IA, support 24/7, et espace d'administration sécurisé.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

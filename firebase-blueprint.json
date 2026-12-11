@@ -1,0 +1,376 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator privilege registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "grantedAt"]
+    },
+    "EmailHashIndex": {
+      "title": "EmailHashIndex",
+      "description": "SHA-256 hash index of normalized emails for duplicate detection without PII exposure.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Member profile, status, personal preferences, and AI approval metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "provider": { "type": "string", "enum": ["google", "password"] },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "status": { "type": "string", "enum": ["approved", "pending_review", "blocked", "deleted"] },
+        "robotVerdict": { "type": "string", "enum": ["approved", "flagged_duplicate", "flagged_suspicious", "pending"] },
+        "robotReason": { "type": "string", "maxLength": 400 },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "language": { "type": "string", "enum": ["fr", "mg"] },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "photoURL",
+        "provider",
+        "role",
+        "status",
+        "robotVerdict",
+        "robotReason",
+        "theme",
+        "language",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt",
+        "lastLoginAt"
+      ]
+    },
+    "MemberPrediction": {
+      "title": "MemberPrediction",
+      "description": "Personal prediction saved in a member's isolated history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["football_reel", "football_virtuel_bet261"] },
+        "league": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "homeTeam": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "awayTeam": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "matchTime": { "type": "string", "maxLength": 60 },
+        "selectedPick": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "confidence": { "type": "number" },
+        "aiSummary": { "type": "string", "maxLength": 1500 },
+        "odds": { "type": "string", "maxLength": 30 },
+        "outcome": { "type": "string", "enum": ["pending", "won", "lost", "void"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "category",
+        "league",
+        "homeTeam",
+        "awayTeam",
+        "matchTime",
+        "selectedPick",
+        "confidence",
+        "aiSummary",
+        "odds",
+        "outcome",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FootballMatch": {
+      "title": "FootballMatch",
+      "description": "Match fixture and official AI prediction catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["football_reel", "football_virtuel_bet261"] },
+        "league": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "homeTeam": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "awayTeam": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "kickoffLabel": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["upcoming", "live", "finished"] },
+        "oddsHome": { "type": "string", "maxLength": 20 },
+        "oddsDraw": { "type": "string", "maxLength": 20 },
+        "oddsAway": { "type": "string", "maxLength": 20 },
+        "aiPick": { "type": "string", "maxLength": 80 },
+        "confidence": { "type": "number" },
+        "analysisFr": { "type": "string", "maxLength": 1500 },
+        "analysisMg": { "type": "string", "maxLength": 1500 },
+        "scoreHome": { "type": "number" },
+        "scoreAway": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "category",
+        "league",
+        "homeTeam",
+        "awayTeam",
+        "kickoffLabel",
+        "status",
+        "oddsHome",
+        "oddsDraw",
+        "oddsAway",
+        "aiPick",
+        "confidence",
+        "analysisFr",
+        "analysisMg",
+        "scoreHome",
+        "scoreAway",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Member technical support thread with 24/7 AI Robot and Admin escalation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userEmail": { "type": "string", "maxLength": 160 },
+        "userPhotoURL": { "type": "string", "maxLength": 600 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "status": { "type": "string", "enum": ["open", "escalated", "admin_active", "resolved"] },
+        "escalatedToAdmin": { "type": "boolean" },
+        "adminActive": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["fr", "mg"] },
+        "lastMessagePreview": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "userName",
+        "userEmail",
+        "userPhotoURL",
+        "subject",
+        "status",
+        "escalatedToAdmin",
+        "adminActive",
+        "language",
+        "lastMessagePreview",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SupportMessage": {
+      "title": "SupportMessage",
+      "description": "Message inside a member support ticket.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ticketId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["member", "robot", "admin"] },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ticketId", "senderRole", "senderUid", "senderName", "text", "createdAt"]
+    },
+    "ContactInfo": {
+      "title": "ContactInfo",
+      "description": "Official contact details configured exclusively by Admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 60 },
+        "facebook": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "phone", "whatsapp", "facebook", "updatedBy", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings managed by Admin.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "autoApproveEnabled": { "type": "boolean" },
+        "bet261Enabled": { "type": "boolean" },
+        "realFootballEnabled": { "type": "boolean" },
+        "appNoticeFr": { "type": "string", "maxLength": 400 },
+        "appNoticeMg": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "maintenanceMode",
+        "autoApproveEnabled",
+        "bet261Enabled",
+        "realFootballEnabled",
+        "appNoticeFr",
+        "appNoticeMg",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminNotification": {
+      "title": "AdminNotification",
+      "description": "Admin alerts for new registrations, flagged duplicates, and escalated support.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["new_member", "suspicious_member", "support_escalation", "system_alert"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "message", "targetUid", "read", "createdAt"]
+    },
+    "AdminSecurity": {
+      "title": "AdminSecurity",
+      "description": "Two-factor authentication settings for the Admin account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "totpSecret": { "type": "string", "maxLength": 128 },
+        "backupCodes": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "twoFactorEnabled", "totpSecret", "backupCodes", "updatedAt"]
+    },
+    "TechnicalReport": {
+      "title": "TechnicalReport",
+      "description": "Diagnostic and technical reports created by ÆF Robot Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["healthy", "warning", "fixed"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "summary", "status", "createdBy", "createdAt"]
+    },
+    "BackupSnapshot": {
+      "title": "BackupSnapshot",
+      "description": "Point-in-time configuration and match snapshot before major Admin changes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "contactInfoSnapshot": { "type": "object" },
+        "appSettingsSnapshot": { "type": "object" },
+        "matchCount": { "type": "number" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "label",
+        "reason",
+        "contactInfoSnapshot",
+        "appSettingsSnapshot",
+        "matchCount",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "RobotAdminChatMessage": {
+      "title": "RobotAdminChatMessage",
+      "description": "Message log between Admin and ÆF Robot Admin assistant.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sender": { "type": "string", "enum": ["admin", "robot"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "actionTaken": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sender", "text", "actionTaken", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Explicit Admin role lookup documents."
+    },
+    "/email_hashes/{emailHash}": {
+      "schema": { "$ref": "#/entities/EmailHashIndex" },
+      "description": "Non-PII email SHA-256 index for duplicate account prevention."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Member profiles, roles, statuses, and personal settings."
+    },
+    "/users/{userId}/predictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/MemberPrediction" },
+      "description": "Personal prediction history strictly isolated per member."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/FootballMatch" },
+      "description": "Shared Football Réel & Football Virtuel Bet261 matches and predictions."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Member technical support conversations."
+    },
+    "/support_tickets/{ticketId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SupportMessage" },
+      "description": "Messages inside a support ticket."
+    },
+    "/app_config/contact_info": {
+      "schema": { "$ref": "#/entities/ContactInfo" },
+      "description": "Admin-managed contact coordinates shown on À propos."
+    },
+    "/app_config/app_settings": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global application settings managed by Admin."
+    },
+    "/admin_notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AdminNotification" },
+      "description": "Admin notifications for new/flagged registrations and escalations."
+    },
+    "/admin_security/{uid}": {
+      "schema": { "$ref": "#/entities/AdminSecurity" },
+      "description": "Admin 2FA TOTP configuration."
+    },
+    "/technical_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/TechnicalReport" },
+      "description": "Technical reports generated by ÆF Robot Admin."
+    },
+    "/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/BackupSnapshot" },
+      "description": "Automatic and manual Admin backups for recovery."
+    },
+    "/robot_admin_chats/{messageId}": {
+      "schema": { "$ref": "#/entities/RobotAdminChatMessage" },
+      "description": "Conversation history between Admin and ÆF Robot Admin."
+    }
+  }
+}
